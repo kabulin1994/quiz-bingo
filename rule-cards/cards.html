@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><title>答題賓果規則圖卡</title>
+<style>
+:root{--y:#ffd23f;--b:#1f4fd8;--r:#e23d2e;--k:#141414}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;font-family:"PingFang TC","Noto Sans TC",sans-serif;color:var(--k)}
+section{width:1080px;height:1350px;padding:64px;display:none;flex-direction:column;gap:32px}
+body[data-n="1"] section:nth-of-type(1),body[data-n="2"] section:nth-of-type(2),body[data-n="3"] section:nth-of-type(3){display:flex}
+h1{font-size:88px;line-height:1.1;font-weight:600}
+h2{font-size:42px;line-height:1.25;font-weight:600}
+p{font-size:33px;line-height:1.42}
+b{font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.top span{font-size:32px;font-weight:600;padding-bottom:12px}
+#c1{background:var(--y)}#c2{background:var(--b)}#c3{background:var(--r)}
+#c2>.top,#c3>.top{color:#fff}
+.play{display:grid;grid-template-columns:1fr;justify-items:center}
+#g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:820px;height:820px;background:var(--k);padding:16px;border-radius:28px}
+#g div{background:#fff;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;font-size:30px;font-weight:600}
+#g i{font-style:normal;font-size:28px;line-height:1}
+#g .r{background:var(--r);color:#fff}#g .b{background:var(--b);color:#fff}
+#g .w{box-shadow:inset 0 0 0 8px var(--y)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:auto}
+.three p{font-size:30px}.three h2{margin-bottom:6px}
+.panel{background:#fff;border-radius:28px;padding:34px 40px}
+.step{display:grid;grid-template-columns:84px 1fr;gap:24px;align-items:start}
+.step+.step{margin-top:26px}
+.n{width:76px;height:76px;border-radius:50%;background:var(--y);font-size:44px;font-weight:600;display:grid;place-items:center}
+.res{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:24px;padding:22px 0}
+.res+.res{border-top:3px solid #ddd}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center}
+.sp{display:grid;grid-template-columns:200px 1fr;gap:12px 24px;align-items:baseline;margin-top:16px}
+.sp b{font-size:35px}
+.foot{color:#fff;font-size:31px}
+#c2 h2{font-size:48px}#c2 p{font-size:37px}#c2 .step+.step{margin-top:44px}#c2 .res{grid-template-columns:270px 1fr}
+</style>
+<body>
+<section id="c1"><div class="top"><h1>連成 4 格就贏</h1><span>規則 1／3</span></div>
+<p>答對題目，格子就變成你們隊的顏色。橫、直、斜都算。</p>
+<div class="play"><div id="g"></div></div>
+<div class="three"><div><h2>4 對 4</h2><p>抽籤分隊，排好上台順序，中途不換</p></div><div><h2>先看主題</h2><p>格子寫著主題，挑擅長的，或卡對手的位</p></div><div><h2>猜拳先攻</h2><p>贏的隊先選格，之後兩隊輪流選</p></div></div>
+</section>
+<section id="c2"><div class="top"><h1>每回合怎麼玩</h1><span>規則 2／3</span></div>
+<div class="panel fill">
+<div class="step"><div class="n">1</div><div><h2>兩隊各派 1 人上台</h2><p>照棒次輪流，每回合換下一棒</p></div></div>
+<div class="step"><div class="n">2</div><div><h2>輪到的隊伍選 1 格</h2><p>隊友可以給意見，由台上的人決定</p></div></div>
+<div class="step"><div class="n">3</div><div><h2>選格隊先答，四選一</h2><p>限時 15 秒，數學題 25 秒。題目出現後，隊友不能提示；選項點了就不能改</p></div></div></div>
+<div class="panel">
+<div class="res"><h2>答對</h2><p>佔下這格</p></div>
+<div class="res"><h2>答錯或超時</h2><p>換對手答，限時 10 秒，答對就歸對手</p></div>
+<div class="res"><h2>兩隊都錯</h2><p>公布答案，格子留空，下次換新題</p></div></div>
+</section>
+<section id="c3"><div class="top"><h1>翻盤與結束</h1><span>規則 3／3</span></div>
+<div class="panel fill"><h2>特殊格：共 5 格，選到才揭曉</h2><div class="sp">
+<b>搶奪 ×2</b><p>答對佔下這格，再搶走對手任 1 格</p>
+<b>雙倍 ×2</b><p>答對佔下這格，再免費佔相鄰 1 個空格</p>
+<b>全隊題 ×1</b><p>作答的隊伍可以 4 人一起討論</p></div></div>
+<div class="panel fill"><h2>求救：每隊每種只能用 1 次</h2><div class="sp">
+<b>問隊友</b><p>隊友可以喊答案，時間重設為 10 秒</p>
+<b>刪去法</b><p>刪掉 2 個錯誤選項</p><b>使用時機</b><p>輪到自己隊作答時才能用</p></div></div>
+<div class="panel fill"><h2>什麼時候結束</h2><div class="sp">
+<b>連成 4 格</b><p>立刻獲勝</p>
+<b>沒人連成</b><p>25 格佔滿或玩滿 25 分鐘，<br>打完當回合，佔格多的隊伍贏</p>
+<b>平手</b><p>各派 1 人搶答，答對贏，答錯算對手贏</p></div></div>
+<p class="foot">題目有問題？兩隊都同意就作廢換題，不算答錯。</p>
+</section>
+<script>
+const T=['國語','數學','自然','社會','生活<br>常識'],kid=[0,3,12,24],R=[1,7,13,19,15],W=[1,7,13,19],B=[6,12,17,23,8];
+document.getElementById('g').innerHTML=Array.from({length:25},(_,i)=>{const r=i/5|0,c=i%5,t=kid.includes(i)?'童年<br>回憶':T[(c+2*r)%5];
+return `<div class="${R.includes(i)?'r':B.includes(i)?'b':''} ${W.includes(i)?'w':''}">${i+1}<i>${t}</i></div>`}).join('');
+document.body.dataset.n=location.hash.slice(1)||1;
+</script></body></html>
