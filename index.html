@@ -147,7 +147,7 @@ dialog h2{font-size:30px}
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const SUB=['國語','數學','自然','社會','生活常識','童年回憶','網路迷因','影視演藝'];
+const SUB=['國語','數學','自然','社會','生活常識','童年回憶','網路迷因','影視演藝','冷知識','搞笑題'];
 const SP={rob:'搶奪',dbl:'雙倍',all:'全隊題'};
 // 試玩題：這些題目已公開過，不在正式題庫裡
 const TRIAL=[
@@ -162,7 +162,9 @@ const TRIAL=[
 ['生活常識','下列哪一年是閏年？',['2000','1900','2100','2200'],'整百的年份要能被 400 整除。'],
 ['童年回憶','《數碼寶貝》第一代，八神太一的搭檔是？',['亞古獸','加布獸','比丘獸','巴達獸'],'加布獸的搭檔是石田大和。'],
 ['網路迷因','朋友說「是在哈囉？」，通常是什麼意思？',['你在搞什麼','你好嗎','好久不見','有人在嗎'],'用來表達傻眼或質疑，不是打招呼。'],
-['影視演藝','《神隱少女》裡，湯婆婆把千尋改名叫什麼？',['小千','小尋','小玲','小湯'],'湯婆婆收走名字，只留下「千」。']
+['影視演藝','《神隱少女》裡，湯婆婆把千尋改名叫什麼？',['小千','小尋','小玲','小湯'],'湯婆婆收走名字，只留下「千」。'],
+['冷知識','哪種動物的指紋跟人類像到很難分辨？',['無尾熊','浣熊','袋鼠','水獺'],'連顯微鏡下都很像，牠們靠指紋抓牢樹枝。'],
+['搞笑題','什麼動物最容易被貼在牆壁上？',['海豹','海豚','海獅','海馬'],'海豹＝海報。']
 ].map((x,i)=>({id:'t'+i,s:x[0],q:x[1],o:x[2],e:x[3]}));
 
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -334,7 +336,7 @@ function setupUI(){
  ${S.roster.length<12?'<button class="line" data-a="more">加人</button>':''}
  <button class="go wide" style="margin-top:12px" data-a="draw">抽籤分隊</button><p id="err" role="alert"></p>
  <p>想手動調整：點一個人，再點另一個人，兩人就會對調位置。</p></section><section id="teams"></section></div>
- <div class="tp" role="group" aria-labelledby="tph"><h2 id="tph">題目主題</h2>${['',...SUB].map(s=>{const on=s?S.topics.includes(s):!S.topics.length;return`<button data-a="topic" data-s="${s}" aria-pressed="${on}" class="${on?'on':'line'}">${s||'全部'}</button>`}).join('')}<span>可以只選一個，也可以選好幾個</span></div>
+ <div class="tp" role="group" aria-labelledby="tph"><h2 id="tph">主題（可複選）</h2>${['',...SUB].map(s=>{const on=s?S.topics.includes(s):!S.topics.length;return`<button data-a="topic" data-s="${s}" aria-pressed="${on}" class="${on?'on':'line'}">${s||'全部'}</button>`}).join('')}</div>
  <div class="opts"><label>哪隊先選格<select id="first"><option value="0">紅隊先</option><option value="1">藍隊先</option></select></label>
  <label>時間上限<select id="limit"><option value="15">15 分鐘</option><option value="25">25 分鐘</option><option value="40">40 分鐘</option><option value="0">不限時</option></select></label>
  <div class="row"><button class="line" data-a="test">測試模式</button><button class="go" data-a="start">開始遊戲</button></div></div>
