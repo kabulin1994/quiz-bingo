@@ -6,20 +6,22 @@
 <meta name="claude:search" content="兩隊對戰的答題賓果派對遊戲，適合接電視玩。輸入名字抽籤分隊，輪流在 5×5 盤面選主題格、回答四選一題目，先連成 4 格的隊伍獲勝。支援兩支 PS5 搖桿、鍵盤與滑鼠。黃底、紅藍兩隊的大字畫面。Quiz bingo, trivia party game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light;--y:#ffd23f;--b:#1f4fd8;--r:#e23d2e;--k:#141414;--w:#fff}
+:root{color-scheme:light;--y:#ffd23f;--b:#1f4fd8;--r:#e23d2e;--k:#141414;--w:#fff;--bg:var(--y);--fg:#141414;--sf:#141414;--ln:#141414;--go:#141414;--gf:#fff;--bd:#141414;--no:#bbb;--cl:#141414;--tb:#141414}
+[data-theme=dark]{color-scheme:dark;--y:#dcae45;--b:#2c4a8f;--r:#96382f;--w:#2b3038;--bg:#14171b;--fg:#d8d2c4;--sf:#e2dccd;--ln:#59616d;--go:var(--y);--gf:#141414;--bd:#08090b;--no:#1a1d22;--cl:#f2ecdd;--tb:#1b1f25}
+[data-theme=xmas]{color-scheme:light;--y:#f3c550;--b:#1d4c8f;--r:#b3202c;--w:#f3ead6;--bg:#0e3b2c;--fg:#f8f0de;--sf:#1c2b23;--ln:#f3c550;--go:var(--y);--gf:#141414;--bd:#072219;--no:#8f9d8c;--cl:#fff;--tb:#0a2a20}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--y);color:var(--k);font:18px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:18px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}
 h1,h2,b,button{font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 18px;background:var(--w);color:var(--k)}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 18px;background:var(--w);color:var(--sf)}
 button:hover:not(:disabled){filter:brightness(.94)}
 button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:4px solid var(--k);outline-offset:3px}
-.go{background:var(--k);color:#fff;font-size:24px;padding:14px 34px}
+:focus-visible{outline:4px solid var(--fg);outline-offset:3px}
+.go{background:var(--go);color:var(--gf);font-size:24px;padding:14px 34px}
 .line{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
-input,select,textarea{width:100%;min-height:46px;border:2px solid var(--k);border-radius:12px;background:#fff;padding:8px 14px;font-size:18px}
+input,select,textarea{width:100%;min-height:46px;border:2px solid var(--ln);border-radius:12px;background:var(--w);color:var(--sf);padding:8px 14px;font-size:18px}
 .t0{background:var(--r);color:#fff}.t1{background:var(--b);color:#fff}
 .t0 :focus-visible,.t1 :focus-visible{outline-color:var(--y)}
 /* 分隊 */
@@ -35,11 +37,11 @@ input,select,textarea{width:100%;min-height:46px;border:2px solid var(--k);borde
 .team ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .team li button{width:100%;text-align:start;font-size:22px;display:flex;gap:14px}
 .team li span{opacity:.6}
-.team .on{background:var(--y)}
+.team .on{background:var(--y);color:var(--k)}
 .pad{margin-top:auto;font-size:17px}
 .opts .row{flex-wrap:nowrap}.opts .line{white-space:nowrap}.opts .go{white-space:nowrap}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:16px;align-items:end}
-.tp{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tp h2{font-size:18px;margin-inline-end:6px}.tp .on{background:var(--k);color:#fff}.tp span{font-size:16px}
+.tp{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tp h2{font-size:18px;margin-inline-end:6px}.tp .on{background:var(--go);color:var(--gf)}.tp span{font-size:16px}
 .foot{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:16px}
 #err{font-weight:600;min-height:26px}
 /* 對戰 */
@@ -58,24 +60,24 @@ input,select,textarea{width:100%;min-height:46px;border:2px solid var(--k);borde
 .bar button{font-size:16px;padding:6px 14px}
 #clock{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;margin-inline-end:auto}
 .say{font-size:clamp(22px,2.3vw,36px);font-weight:600;text-align:center;line-height:1.25}
-#board{--s:min(calc(100vh - 210px),56vw);width:var(--s);height:var(--s);min-height:340px;min-width:300px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:1.4%;padding:1.8%;background:var(--k);border-radius:24px}
+#board{--s:min(calc(100vh - 210px - var(--top,0px)),56vw);width:var(--s);height:var(--s);min-height:340px;min-width:300px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:1.4%;padding:1.8%;background:var(--bd);border-radius:24px}
 .cell{padding:8% 10%;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:start;line-height:1.05;font-size:clamp(14px,calc(var(--s)*.036),34px);min-height:0;position:relative}
 .cell:disabled{opacity:1}
 .cell i{font-style:normal}
 .cell.t0 i,.cell.t1 i{opacity:.75;font-size:.8em}
 .cell em{position:absolute;top:8%;right:8%;font-style:normal;font-size:.62em;background:var(--y);color:var(--k);padding:3px 6px;border-radius:6px}
 .cell.cur{outline:9px solid var(--y);outline-offset:-1px;z-index:2;transform:scale(1.07)}
-.cell.cur:not(.t0):not(.t1):not(.no){background:var(--y);outline-color:var(--k)}
-.foc{outline:7px solid var(--k)!important;outline-offset:5px;background:var(--y)!important}
+.cell.cur:not(.t0):not(.t1):not(.no){background:var(--y);color:var(--k);outline-color:var(--cl)}
+.foc{outline:7px solid var(--cl)!important;outline-offset:5px;background:var(--y)!important;color:var(--k)!important}
 #q .foc::after{content:'按確認';font-size:max(16px,.55em);background:var(--k);color:#fff;border-radius:8px;padding:4px 12px;margin-inline-start:10px}
 .ans .foc small{display:none}
-.cell.no:not(.t0):not(.t1){background:#bbb}
+.cell.no:not(.t0):not(.t1){background:var(--no)}[data-theme=dark] .cell.no:not(.t0):not(.t1){color:#8b8d90}
 .cell.win{box-shadow:inset 0 0 0 8px var(--y)}
 .cell.new{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}}
 /* 題目 */
 #q{position:fixed;inset:0;z-index:5;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(12px,2.2vh,28px);padding:clamp(16px,3vh,40px) clamp(16px,4vw,72px);overflow:auto}
-#q.tb{background:var(--k);color:#fff}
+#q.tb{background:var(--tb);color:#fff}
 .qh{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:clamp(20px,2.2vw,34px);font-weight:600}
 .tag{background:var(--y);color:var(--k);border-radius:10px;padding:4px 16px}
 #sec{margin-inline-start:auto;font-size:clamp(56px,7vw,110px);line-height:1;font-variant-numeric:tabular-nums}
@@ -86,7 +88,7 @@ input,select,textarea{width:100%;min-height:46px;border:2px solid var(--k);borde
 .ans small{opacity:.55;font-size:.6em}
 .ans button:disabled{opacity:1}
 .ans .off{opacity:.28!important}
-.ans .good{background:var(--y);opacity:1!important}
+.ans .good{background:var(--y);color:var(--k);opacity:1!important}
 .qf{display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:64px;font-size:clamp(17px,1.5vw,24px)}
 .qf p{flex:1 1 320px}
 .qf .r{margin-inline-start:auto}
@@ -94,7 +96,22 @@ input,select,textarea{width:100%;min-height:46px;border:2px solid var(--k);borde
 #cover h2{font-size:64px}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:20;pointer-events:none;background:var(--k);color:#fff;border:3px solid var(--y);padding:12px 26px;border-radius:14px;font-size:22px;font-weight:600;max-width:92vw}
 #toast:empty{display:none}
-dialog{border:0;border-radius:24px;padding:30px;width:min(620px,94vw);color:var(--k)}
+.xt{display:none}
+[data-theme=xmas] .xt{display:inline-block;height:.95em;vertical-align:-.1em;margin-inline-start:.2em}
+[data-theme=xmas] body::before{content:'';position:fixed;inset:0 0 auto;height:34px;z-index:4;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='34'%3E%3Cpath d='M0 3Q60 22 120 3' fill='none' stroke='%23072219' stroke-width='3'/%3E%3Cpath d='M120 3Q180 22 240 3' fill='none' stroke='%23072219' stroke-width='3'/%3E%3Cg%3E%3Cellipse cx='30' cy='19' rx='6' ry='9' fill='%23e5484d'/%3E%3Cellipse cx='90' cy='19' rx='6' ry='9' fill='%23f3c550'/%3E%3Cellipse cx='150' cy='19' rx='6' ry='9' fill='%2372b7f0'/%3E%3Cellipse cx='210' cy='19' rx='6' ry='9' fill='%23fff4d6'/%3E%3C/g%3E%3C/svg%3E") repeat-x}
+[data-theme=xmas] body::after{content:'';position:fixed;inset:-420px 0 0;z-index:4;pointer-events:none;opacity:.55;animation:snow 16s linear infinite;background:radial-gradient(circle at 60px 80px,#fff 3px,transparent 4px),radial-gradient(circle at 210px 230px,#fff 2px,transparent 3px),radial-gradient(circle at 330px 130px,#fff 4px,transparent 5px),radial-gradient(circle at 130px 350px,#fff 3px,transparent 4px),radial-gradient(circle at 390px 380px,#fff 2px,transparent 3px);background-size:420px 420px}
+@keyframes snow{to{transform:translateY(420px)}}
+[data-theme=xmas] #play{--top:34px;padding-top:34px}
+[data-theme=xmas] #setup{padding-top:52px}
+.looks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.looks button{font-size:16px;padding:6px 14px}.looks .on{background:var(--y);color:var(--k)}#setup .looks .on{background:var(--go);color:var(--gf)}
+.side{position:relative}
+.side.dim{filter:brightness(.38) saturate(.6)}
+.side.act{box-shadow:inset 0 0 0 10px var(--y)}
+.side .turn{align-self:flex-start;background:var(--y);color:var(--k);font-weight:600;border-radius:10px;padding:4px 14px;font-size:clamp(17px,1.5vw,24px);visibility:hidden}.side.act .turn{visibility:visible}
+#flash{position:fixed;left:0;right:0;top:50%;z-index:15;pointer-events:none;padding:4vh 4vw;text-align:center;font-size:clamp(44px,8vw,130px);line-height:1.1;font-weight:600;border-block:10px solid var(--y);transform:translateY(-50%);animation:flash 1.15s both}
+#flash:empty{display:none}
+@keyframes flash{0%{transform:translate(-100%,-50%)}18%,78%{transform:translate(0,-50%);opacity:1}100%{transform:translate(0,-50%);opacity:0}}
+dialog{border:0;border-radius:24px;padding:30px;width:min(620px,94vw);background:var(--w);color:var(--sf)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog form{display:grid;gap:12px}
 dialog h2{font-size:30px}
@@ -111,6 +128,7 @@ dialog h2{font-size:30px}
 </head>
 <body>
 <main id="app" style="height:100%"></main>
+<div id="flash" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <dialog id="add"><form id="addf">
 <h2>新增題目</h2>
@@ -161,6 +179,13 @@ const save=()=>store('bingo.v1',{S,H});
 let ac;
 const beep=(f,d=.12,t=0,type='square',v=.06)=>{if(!S.sound)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch{}};
 const snd={ok:()=>[523,659,784].forEach((f,i)=>beep(f,.18,i*.09)),no:()=>[196,147].forEach((f,i)=>beep(f,.25,i*.16,'sawtooth')),move:()=>beep(440,.04,0,'sine'),tick:()=>beep(880,.06,0,'sine',.12),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>beep(f,.25,i*.13))};
+const LOOK={light:'亮色',dark:'深色護眼',xmas:'聖誕'};
+const setLook=k=>{document.documentElement.dataset.theme=LOOK[k]?k:'xmas'};setLook(load('bingo.look','xmas'));
+const looksUI=()=>`<div class="looks" role="group" aria-label="外觀"><span>外觀</span>${Object.entries(LOOK).map(([k,n])=>{const on=document.documentElement.dataset.theme===k;return`<button data-a="look" data-k="${k}" aria-pressed="${on}" class="${on?'on':'line'}">${n}</button>`}).join('')}</div>`;
+// 換隊橫幅
+let turnOf=null,ft;
+const flash=(t,s)=>{const f=$('flash');f.textContent='';f.className='t'+t;void f.offsetWidth;f.textContent=s;f.style.animation='none';void f.offsetWidth;f.style.animation='';clearTimeout(ft);ft=setTimeout(()=>f.textContent='',1150)};
+const active=()=>{const g=S.g;return['pick','rob','dbl'].includes(g.phase)?g.cur:g.phase==='q'&&!g.q.res?g.q.by:g.phase==='over'?g.win.t:null};
 let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)};
 let lockTo=0;const lock=ms=>lockTo=performance.now()+ms, locked=()=>performance.now()<lockTo;
 
@@ -241,7 +266,7 @@ function answer(i){
 function miss(why){
  const g=S.g,q=g.q;snd.no();buzz(q.by,350);
  if(q.tie){q.res={o:1-q.by,why};q.left=0}
- else if(!q.steal){q.steal=true;q.by=1-q.by;q.cut=[];q.open=false;q.f=-1;setT(10);toast(why+'，換'+S.teams[q.by].n+'答')}
+ else if(!q.steal){q.steal=true;q.by=1-q.by;q.cut=[];q.open=false;q.f=-1;setT(10);toast(why)}
  else{q.res={o:null,why};q.left=0}
  lock(700);
 }
@@ -304,7 +329,7 @@ function teamsUI(){
 }
 function setupUI(){
  const all=[...BANKQ,...mine].filter(x=>topics().includes(x.s)),left=all.filter(x=>!used.includes(x.id)).length;
- $('app').innerHTML=`<div id="setup"><header><h1>答題賓果</h1><p>先連成 4 格的隊伍獲勝</p></header>
+ $('app').innerHTML=`<div id="setup"><header><h1>答題賓果<svg class="xt" viewBox="0 0 60 72" aria-hidden="true"><path d="M30 10 46 32H38L52 50H42L56 64H4L18 50H8L22 32H14Z" fill="#3fa66b"/><path d="M26 64h8v8h-8z" fill="#8a5a33"/><path d="m30 0 3 7 8 1-6 5 2 7-7-4-7 4 2-7-6-5 8-1z" fill="#f3c550"/><g fill="#e5484d"><circle cx="25" cy="34" r="3"/><circle cx="37" cy="45" r="3"/><circle cx="20" cy="57" r="3"/></g><circle cx="41" cy="58" r="3" fill="#fff4d6"/></svg></h1>${looksUI()}</header>
  <div class="cols"><section><h2>今天誰來玩</h2><div class="names">${S.roster.map((n,i)=>`<input id="p${i}" value="${esc(n)}" maxlength="8" placeholder="第 ${i+1} 位" aria-label="第 ${i+1} 位玩家" autocomplete="off">`).join('')}</div>
  ${S.roster.length<12?'<button class="line" data-a="more">加人</button>':''}
  <button class="go wide" style="margin-top:12px" data-a="draw">抽籤分隊</button><p id="err" role="alert"></p>
@@ -317,7 +342,7 @@ function setupUI(){
  $('first').value=S.first;$('limit').value=S.limit;teamsUI();
 }
 const mmss=()=>{const g=S.g,s=g.limit?Math.max(0,Math.ceil(g.limit*60-g.ms/1000)):Math.floor(g.ms/1000);return(g.limit?(s?'剩 ':'時間到，最後一回合 '):'已玩 ')+(g.limit&&!s?'':Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))};
-const side=k=>{const g=S.g,t=S.teams[k],h=g.help[k],me=rep(k);return`<aside class="side t${k}"><h2>${esc(t.n)}</h2><div class="num">${count(k)}<small>格</small></div>
+const side=k=>{const g=S.g,t=S.teams[k],h=g.help[k],me=rep(k);const a=active();return`<aside class="side t${k} ${a===k?'act':a===null?'':'dim'}"><h2>${esc(t.n)}</h2><span class="turn">${g.phase==='over'?'獲勝':'輪到你們'}</span><div class="num">${count(k)}<small>格</small></div>
  <ol>${t.m.map(i=>`<li class="${g.phase!=='over'&&g.phase!=='tie'&&nm(i)===me?'on':''}">${esc(nm(i))}</li>`).join('')}</ol>
  <div class="help"><span class="${h.ask?'':'used'}">問隊友</span><span class="${h.cut?'':'used'}">刪去法</span><span id="pad${k}"></span></div></aside>`};
 let shown=null;
@@ -329,8 +354,9 @@ function playUI(){
  <button data-a="undo" ${H.length?'':'disabled'}>復原</button><button data-a="pause" ${g.phase==='over'?'disabled':''}>暫停</button><button data-a="sound">聲音：${S.sound?'開':'關'}</button><button data-a="full">全螢幕</button><button data-a="quit">離開</button></div>
  <p class="say" aria-live="polite">${say}</p>
  <div id="board">${g.cells.map((c,i)=>`<button class="cell ${c.o===null?'':'t'+c.o} ${act&&g.cursor===i?'cur':''} ${act&&!can(i)?'no':''} ${g.win?.line.includes(i)?'win':''} ${fresh&&g.last===i?'new':''}" data-a="pick" data-i="${i}" ${act?'':'disabled'}>${i+1}<i>${c.s.length>2?c.s.slice(0,2)+'<br>'+c.s.slice(2):c.s}</i>${act&&g.phase!=='pick'&&inReach(i)&&!can(i)?'<em>致勝格</em>':c.sp&&c.seen&&c.o===null?`<em>${SP[c.sp]}</em>`:''}</button>`).join('')}</div>
- <div class="bar">${g.phase==='over'?'<button class="go" data-a="again">同樣隊伍再玩一場</button><button class="go" data-a="home">'+(g.trial?'結束測試':'重新分隊')+'</button>':g.phase==='tie'?'<p>兩隊各派 1 人，看到題目後按搖桿任一鍵搶答（鍵盤：紅隊 A、藍隊 L）</p><button class="go" data-a="tieGo">出題</button>':'<p>方向鍵移動，右邊四顆圖案鍵任一顆確認</p>'}</div></section>${side(1)}</div>${g.q?qUI():''}${paused?'<div id="cover"><h2>暫停中</h2><p>題目先遮起來，兩隊準備好再繼續</p><button class="go" style="background:var(--y);color:var(--k)" data-a="pause">繼續</button></div>':''}`;
+ <div class="bar">${g.phase==='over'?'<button class="go" data-a="again">同樣隊伍再玩一場</button><button class="go" data-a="home">'+(g.trial?'結束測試':'重新分隊')+'</button>':g.phase==='tie'?'<p>兩隊各派 1 人，看到題目後按搖桿任一鍵搶答（鍵盤：紅隊 A、藍隊 L）</p><button class="go" data-a="tieGo">出題</button>':'<p>方向鍵移動，右邊四顆圖案鍵任一顆確認</p>'}</div></section>${side(1)}</div>${g.q?qUI():''}${paused?'<div id="cover"><h2>暫停中</h2><p>題目先遮起來，兩隊準備好再繼續</p>'+looksUI()+'<button class="go" style="background:var(--y);color:var(--k)" data-a="pause">繼續</button></div>':''}`;
  if(fresh)shown=g.last+'/'+g.r;
+ const a=active();if(g.phase==='over')turnOf=null;else if(a!==null&&!paused&&a!==turnOf){turnOf=a;flash(a,g.phase==='q'?(g.q.tie?T[a].n+'搶到了':'換'+T[a].n+'答！'):'換'+T[a].n)}
  padUI();
 }
 function qUI(){
@@ -414,8 +440,9 @@ const A={
  void:el=>sure(el,'void',voidQ),
  sound(){S.sound=!S.sound;commit()},
  full(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>toast('這裡不能開全螢幕，請用瀏覽器選單'))},
+ look(el){setLook(el.dataset.k);store('bingo.look',el.dataset.k);render()},
  quit:el=>sure(el,'quit',A.home),
- home(){if(S.keep){Object.assign(S,S.keep);delete S.keep}S.g=null;H=[];paused=false;commit()},
+ home(){if(S.keep){Object.assign(S,S.keep);delete S.keep}S.g=null;H=[];paused=false;turnOf=null;commit()},
  again(){S.first=1-S.g.first;start();toast('這場換'+S.teams[S.first].n+'先選')},
  topic(el){const s=el.dataset.s,k=S.topics;S.topics=!s?[]:k.includes(s)?k.filter(x=>x!==s):[...k,s];if(S.topics.length===SUB.length)S.topics=[];save();setupUI();document.querySelector(`[data-s="${s}"]`).focus({focusVisible:false})},
  openAdd(){$('as').innerHTML=SUB.map(s=>`<option>${s}</option>`).join('');$('add').showModal()},
